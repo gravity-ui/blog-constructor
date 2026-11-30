@@ -1,5 +1,17 @@
 # Changelog
 
+## [12.0.0](https://github.com/gravity-ui/blog-constructor/compare/v11.3.0...v12.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* update @gravity-ui/components up to 5.0.0
+* update node up to 24
+* update @diplodoc/transform up to 5.0.0
+* update @gravity-ui/page-constructor up to 9.0.0
+* update @gravity-ui/uikit up to 8.2.0
+* feat: update pagination buttons ([#341](https://github.com/gravity-ui/blog-constructor/issues/341)) ([2923f29](https://github.com/gravity-ui/blog-constructor/commit/2923f29dd10e4f0e1dbefa3a8a36bbb4ef7ff77c))
+
 ## [11.3.0](https://github.com/gravity-ui/blog-constructor/compare/v11.2.0...v11.3.0) (2026-09-23)
 
 
