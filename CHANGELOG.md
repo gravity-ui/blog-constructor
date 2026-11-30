@@ -1,5 +1,16 @@
 # Changelog
 
+## [12.0.0](https://github.com/gravity-ui/blog-constructor/compare/v11.3.0...v12.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* major 12 ([#343](https://github.com/gravity-ui/blog-constructor/issues/343))
+
+### Features
+
+* major 12 ([#343](https://github.com/gravity-ui/blog-constructor/issues/343)) ([8f33a57](https://github.com/gravity-ui/blog-constructor/commit/8f33a5721abda9b2d41270ec7be6c903f7ead584))
+
 ## [11.3.0](https://github.com/gravity-ui/blog-constructor/compare/v11.2.0...v11.3.0) (2026-09-23)
 
 
