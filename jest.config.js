@@ -19,7 +19,9 @@ module.exports = {
             },
         ],
     },
-    transformIgnorePatterns: ['node_modules/(?!(@gravity-ui|tinygesture|swiper)/)'],
+    transformIgnorePatterns: [
+        'node_modules/(?!(@gravity-ui|tinygesture|swiper|colors-named|colors-named-hex)/)',
+    ],
     coverageDirectory: './coverage',
     collectCoverageFrom: [
         'src/blocks/**/*.{ts,tsx,js,jsx}',
