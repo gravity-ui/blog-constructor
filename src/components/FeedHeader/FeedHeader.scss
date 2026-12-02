@@ -54,7 +54,7 @@ $block: '.#{$namespace}feed-header';
         transform: translateX(-50%);
         max-width: 98vw;
         height: 100%;
-        border-radius: var(--bc-border-radius);
+        border-radius: var(--pc-border-radius);
     }
 
     @media (max-width: map-get($gridBreakpoints, 'md')) {

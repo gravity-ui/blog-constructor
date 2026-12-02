@@ -29,12 +29,11 @@ $itemDimensions: 44px;
 
         &_type {
             &_page {
-                --bc-border-radius: 10px;
                 width: $itemDimensions;
                 height: $itemDimensions;
 
                 cursor: pointer;
-                border-radius: var(--bc-border-radius);
+                border-radius: var(--g-border-radius-xl);
 
                 &:hover {
                     background: var(--g-color-base-simple-hover);

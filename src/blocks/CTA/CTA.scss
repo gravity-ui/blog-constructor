@@ -8,7 +8,7 @@ $block: '.#{$namespace}cta';
     &__card {
         display: flex;
         background-color: var(--bc-cta-card-bg, var(--pc-color-base-silver));
-        border-radius: var(--bc-border-radius);
+        border-radius: var(--pc-border-radius);
         min-height: 80px;
         align-content: center;
         /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
