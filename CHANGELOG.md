@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.0.1](https://github.com/gravity-ui/blog-constructor/compare/v12.0.0...v12.0.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* remove unused var ([#349](https://github.com/gravity-ui/blog-constructor/issues/349)) ([e8107e0](https://github.com/gravity-ui/blog-constructor/commit/e8107e0a78fa0b198e63ce7e917299886f5696b9))
+
 ## [12.0.0](https://github.com/gravity-ui/blog-constructor/compare/v11.3.0...v12.0.0) (2026-11-30)
 
 
