@@ -49,7 +49,7 @@ $block: '.#{$prompt}';
         align-items: center;
         margin: $indentSM;
         padding: $indentXS $indentS;
-        border-radius: calc($borderRadius / 2);
+        border-radius: var(--g-border-radius-xl);
         background-color: var(--g-color-base-float);
     }
 

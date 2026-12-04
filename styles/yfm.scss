@@ -72,7 +72,7 @@
     img {
         margin-bottom: $indentM;
         margin-top: $indentXS;
-        border-radius: $indentSM;
+        border-radius: var(--pc-border-radius);
     }
 
     hr {

@@ -36,13 +36,12 @@ $itemDimensions: 44px;
             &_page,
             &_prev,
             &_next {
-                --bc-border-radius: 10px;
                 --g-button-padding: 0;
                 width: $itemDimensions;
                 height: $itemDimensions;
 
                 cursor: pointer;
-                border-radius: var(--bc-border-radius);
+                border-radius: var(--g-border-radius-xl);
 
                 &:hover {
                     background: var(--g-color-base-simple-hover);
