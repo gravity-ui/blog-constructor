@@ -15,17 +15,19 @@ $block: '.#{$namespace}header-block';
 
     &_image-out-grid {
         #{$root}__image {
+            --pc-border-radius: var(--pc-border-radius-m, 16px);
+
             right: $indentXS;
             left: 50%;
             max-width: $headerMaxWidth;
             width: 100%;
             transform: translateX(calc(-50% - $indentXS));
-            border-radius: 16px;
+            border-radius: var(--pc-border-radius);
 
             img {
                 margin-left: auto;
                 width: $imageWidth;
-                border-radius: 16px;
+                border-radius: var(--pc-border-radius);
             }
         }
 

@@ -64,7 +64,7 @@ $clearIconSize: 18px;
             height: $indentS;
             padding: 0 6px;
             background-color: var(--g-color-base-selection);
-            border-radius: 4px;
+            border-radius: var(--g-border-radius-s);
 
             transition: backgound-color 0.1s linear;
 

@@ -4,8 +4,6 @@
 $block: '.#{$namespace}feed-filter';
 
 #{$block} {
-    $selectorItemBorderRadius: 8px;
-    $selectorContainerBorderRadius: 12px;
     $popupMaxHeight: 500px;
 
     &__select {
@@ -24,9 +22,11 @@ $block: '.#{$namespace}feed-filter';
     &__popup {
         @include add-specificity(&) {
             max-height: $popupMaxHeight;
-            border-radius: $selectorContainerBorderRadius;
+            border-radius: var(--g-border-radius-xl);
 
             .g-select-list {
+                margin-block: 0;
+
                 &::-webkit-scrollbar {
                     display: none;
                 }
@@ -40,7 +40,7 @@ $block: '.#{$namespace}feed-filter';
 
             .g-list__item {
                 margin: $indent4XS;
-                border-radius: $selectorItemBorderRadius;
+                border-radius: var(--g-border-radius-l);
             }
         }
 
