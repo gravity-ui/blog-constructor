@@ -64,7 +64,7 @@ $block: '.#{$namespace}post-card';
 
         &_size_s {
             @include text-body-2();
-            padding-bottom: 4px;
+            padding-bottom: $indent4XS;
         }
 
         &_size_m {
