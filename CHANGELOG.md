@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.4.0](https://github.com/gravity-ui/blog-constructor/compare/v11.3.0...v11.4.0) (2026-12-21)
+
+
+### Features
+
+* support custom card insertion in the posts grid ([#352](https://github.com/gravity-ui/blog-constructor/issues/352)) ([c88c383](https://github.com/gravity-ui/blog-constructor/commit/c88c383ede9635cc04f44fa26ef6aa759952daf1))
+
 ## [11.3.0](https://github.com/gravity-ui/blog-constructor/compare/v11.2.0...v11.3.0) (2026-09-23)
 
 
