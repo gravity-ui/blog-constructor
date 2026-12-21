@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.1.1](https://github.com/gravity-ui/blog-constructor/compare/v12.1.0...v12.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* fix all selected visibility in select ([#359](https://github.com/gravity-ui/blog-constructor/issues/359)) ([235215b](https://github.com/gravity-ui/blog-constructor/commit/235215b9c1e4cbe9e9b96db1d0e6282dce3d4425))
+
 ## [12.1.0](https://github.com/gravity-ui/blog-constructor/compare/v12.0.1...v12.1.0) (2026-12-21)
 
 
