@@ -20,7 +20,7 @@ $clearIconSize: 18px;
         border: 1px solid var(--g-color-base-background);
         border-radius: var(--g-border-radius-xl);
         width: 100%;
-        min-height: calc(var(--g-text-body-2-line-height) + #{$indentXXS * 2});
+        min-height: calc(var(--g-text-body-2-line-height) + #{calc($indentXXS * 2)});
         text-align: initial;
         padding: 0;
         margin: 0;
