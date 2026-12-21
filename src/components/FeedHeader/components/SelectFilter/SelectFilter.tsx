@@ -14,6 +14,7 @@ import './SelectFilter.scss';
 const b = block('feed-filter');
 
 const VIRTUALIZATION_THRESHOLD = 1000;
+const ALL_OPTION_VALUE = 'empty';
 
 export type SelectFilterProps = {
     multiple?: boolean;
@@ -60,24 +61,25 @@ export const SelectFilter = ({
     if (multiple) {
         defaultValue = initialValue ? (initialValue as string).split(',') : [];
     } else {
-        defaultValue =
-            initialValue === null || initialValue === undefined ? [] : [`${initialValue}`];
+        const value = String(initialValue ?? '');
+        defaultValue = value ? [value] : [];
     }
 
+    const isAllSelected = !multiple && defaultValue.length === 0;
     const selectedValuesRef = React.useRef(defaultValue);
     const selectedValuesOnOpenRef = React.useRef(defaultValue);
     const isOpenRef = React.useRef(false);
 
     const optionsWithEmpty: SelectOptionProps[] = multiple
         ? options
-        : [{value: 'empty', content: allLabel}, ...options];
+        : [{value: ALL_OPTION_VALUE, content: allLabel}, ...options];
 
     const handleChange = (selectedValues: string[]) => {
         if (multiple) {
             selectedValuesRef.current = selectedValues;
             onChange(selectedValues.join(','));
         } else {
-            const isEmpty = selectedValues.some((v) => v === 'empty');
+            const isEmpty = selectedValues.includes(ALL_OPTION_VALUE);
             selectedValuesRef.current = isEmpty ? [] : selectedValues;
             onChange(isEmpty ? '' : selectedValues[0]);
         }
@@ -113,10 +115,10 @@ export const SelectFilter = ({
                     size="xl"
                     multiple={multiple}
                     filterable={filterable}
-                    hasClear={hasClear ?? multiple}
+                    hasClear={!isAllSelected && (hasClear ?? multiple)}
                     disablePortal
                     options={optionsWithEmpty}
-                    defaultValue={defaultValue}
+                    defaultValue={isAllSelected ? [ALL_OPTION_VALUE] : defaultValue}
                     popupClassName={b('popup', {isMobile})}
                     onUpdate={handleChange}
                     onOpenChange={handleOpenChange}
