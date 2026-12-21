@@ -8,7 +8,7 @@ Requires Node.js 24+, npm 11.5.1+, React 18 or 19, UIKit 8, Page Constructor 9, 
 npm install @gravity-ui/blog-constructor
 ```
 
-## Blog-constructor
+## Blog-constructor just for relese
 
 `Blog-constructor` is a library based on the [Page-constructor](https://github.com/gravity-ui/page-constructor) library for creating blog format web pages. Blog-constructor uses the [`custom`](https://github.com/gravity-ui/page-constructor#custom-blocks) prop from page-constructor to add the components needed for the blog.
 
