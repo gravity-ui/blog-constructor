@@ -55,6 +55,11 @@ export interface PostsProps {
     pinnedPost?: PostData;
 }
 
+export interface FeedCard {
+    position: number;
+    content: React.ReactElement;
+}
+
 export type Tag = {
     slug: string;
     name: string;
