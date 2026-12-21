@@ -8,12 +8,12 @@ $block: '.#{$namespace}feed-controls';
         position: relative;
         display: flex;
         flex-direction: column;
-        border-radius: var(--bc-border-radius);
+        border-radius: var(--pc-border-radius);
         padding-bottom: $indentM;
         z-index: 10;
 
         &-title {
-            @include text-size(display-4);
+            @include text-display-4();
             text-align: center;
 
             padding-top: 112px;

@@ -10,12 +10,11 @@ $containerWidth: 232px;
         display: flex;
         flex-direction: column;
         gap: $indentSM;
-        max-width: $containerWidth + 2 * $indentM;
+        max-width: calc($containerWidth + 2 * $indentM);
     }
 
     &__title {
-        @include text-size(header-2);
-        font-weight: 500;
+        @include text-header-2();
     }
 
     &__items {

@@ -41,6 +41,7 @@ $block: '.#{$prompt}';
     }
 
     &__content {
+        @include text-body-2();
         @extend %shadow;
         display: flex;
         flex-flow: row wrap;
@@ -48,9 +49,8 @@ $block: '.#{$prompt}';
         align-items: center;
         margin: $indentSM;
         padding: $indentXS $indentS;
-        border-radius: calc($borderRadius / 2);
+        border-radius: var(--g-border-radius-xl);
         background-color: var(--g-color-base-float);
-        font-size: var(--g-text-body-2-font-size);
     }
 
     &_close {
