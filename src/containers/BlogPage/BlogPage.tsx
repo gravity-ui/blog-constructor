@@ -17,6 +17,7 @@ import {LikesContext} from '../../contexts/LikesContext';
 import {SettingsContext} from '../../contexts/SettingsContext';
 import {useExtendedComponentMap} from '../../hooks/useExtendedComponentMap';
 import {
+    FeedCard,
     FiltersConfig,
     GetPostsType,
     MetaProps,
@@ -29,6 +30,7 @@ import './BlogPage.scss';
 export type BlogPageProps = {
     content: PageContent;
     posts: PostsProps;
+    feedCard?: FeedCard;
     filters?: FiltersConfig;
     navigation?: NavigationData;
     getPosts: GetPostsType;
@@ -46,6 +48,7 @@ export type BlogPageProps = {
 export const BlogPage = ({
     content,
     posts,
+    feedCard,
     filters,
     getPosts,
     metaData,
@@ -75,6 +78,7 @@ export const BlogPage = ({
                     posts: posts.posts,
                     pinnedPost: posts.pinnedPost,
                     totalCount: posts.count,
+                    feedCard,
                     filters,
                     getPosts,
                     pageCountForShowSupportButtons,

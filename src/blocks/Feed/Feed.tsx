@@ -21,8 +21,15 @@ const PAGE_QUERY = 'page';
 const FIRST_PAGE = 1;
 
 export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
-    const {posts, totalCount, filters, pinnedPost, getPosts, pageCountForShowSupportButtons} =
-        React.useContext(FeedContext);
+    const {
+        posts,
+        totalCount,
+        filters,
+        pinnedPost,
+        feedCard,
+        getPosts,
+        pageCountForShowSupportButtons,
+    } = React.useContext(FeedContext);
     const router = React.useContext(RouterContext);
     const handleAnalytics = useAnalytics(DefaultEventNames.ShowMore);
     const additionalAnalyticsEvent = prepareAnalyticsEvent({
@@ -232,6 +239,7 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     handlePageChange={handlePageChange}
                     postsOnPage={postsOnPage}
                     pinnedPostOnPage={pinnedPostOnPage}
+                    feedCard={feedCard}
                     isFetching={isFetching}
                     queryParams={queryParams}
                     pageCountForShowSupportButtons={pageCountForShowSupportButtons}
