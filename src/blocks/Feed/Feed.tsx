@@ -26,6 +26,7 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
         totalCount,
         filters,
         pinnedPost,
+        feedCard,
         getPosts,
         pageCountForShowSupportButtons,
         visiblePagesCount,
@@ -239,6 +240,7 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     handlePageChange={handlePageChange}
                     postsOnPage={postsOnPage}
                     pinnedPostOnPage={pinnedPostOnPage}
+                    feedCard={feedCard}
                     isFetching={isFetching}
                     queryParams={queryParams}
                     pageCountForShowSupportButtons={pageCountForShowSupportButtons}
