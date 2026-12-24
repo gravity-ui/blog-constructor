@@ -78,6 +78,20 @@ configure({
 });
 ```
 
+## Сбор изображений блога для предзагрузки
+
+При сборе изображений из итогового контента страницы передайте `imagesPaths` в Page Constructor. Эти правила сохраняют исходные URL из поля `image` в блоках `blog-feed-block` и `blog-author-block`. Для остальных блоков действуют стандартные правила Page Constructor.
+
+```ts
+import {imagesPaths} from '@gravity-ui/blog-constructor/server';
+import {collectImages} from '@gravity-ui/page-constructor/server';
+
+const images = collectImages(content, {
+  limit: 3,
+  customPaths: imagesPaths,
+});
+```
+
 ## Разработка
 
 ```bash
