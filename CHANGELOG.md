@@ -1,5 +1,17 @@
 # Changelog
 
+## [12.2.0](https://github.com/gravity-ui/blog-constructor/compare/v12.1.0...v12.2.0) (2026-12-28)
+
+
+### Features
+
+* **server:** expose image paths for blog blocks ([#362](https://github.com/gravity-ui/blog-constructor/issues/362)) ([f917c93](https://github.com/gravity-ui/blog-constructor/commit/f917c9315c9ffefa9fa9140f72b65585fcc61667))
+
+
+### Bug Fixes
+
+* fix all selected visibility in select ([#359](https://github.com/gravity-ui/blog-constructor/issues/359)) ([235215b](https://github.com/gravity-ui/blog-constructor/commit/235215b9c1e4cbe9e9b96db1d0e6282dce3d4425))
+
 ## [12.1.0](https://github.com/gravity-ui/blog-constructor/compare/v12.0.1...v12.1.0) (2026-12-21)
 
 
