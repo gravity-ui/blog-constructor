@@ -20,6 +20,11 @@ const CONTAINER_ID = 'blog-cards';
 const PAGE_QUERY = 'page';
 const FIRST_PAGE = 1;
 
+const getFeedCardPage = (position = 0, count = 0, perPage: number) =>
+    Number.isInteger(position) && position > 0 && count > 0 && position <= count + 1
+        ? Math.ceil(position / perPage)
+        : 0;
+
 export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
     const {
         posts,
@@ -36,6 +41,11 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
         name: DefaultGoalIds.showMore,
         counter: AnalyticsCounter.CrossSite,
     });
+    const initialPage = Number(router.query?.page || DEFAULT_PAGE);
+    const initialPerPage = Number(router.query?.perPage || DEFAULT_ROWS_PER_PAGE);
+    const initialCardPage = getFeedCardPage(feedCard?.position, totalCount, initialPerPage);
+    const initialLoad = React.useRef(Boolean(initialCardPage && initialPage > initialCardPage));
+    const requestId = React.useRef(0);
 
     const [
         {
@@ -48,25 +58,33 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
             postsOnPage,
             pinnedPostOnPage,
             currentPage,
+            firstPage,
             queryParams,
         },
         dispatch,
     ] = React.useReducer(reducer, {
         errorLoad: false,
         errorShowMore: false,
-        isFetching: false,
+        isFetching: initialLoad.current,
         isShowMoreVisible: true,
         lastLoadedCount: posts?.length || 0,
         postCountOnPage: totalCount || 0,
-        postsOnPage: posts,
+        postsOnPage: initialPage === initialCardPage ? posts?.slice(0, initialPerPage - 1) : posts,
         pinnedPostOnPage: pinnedPost,
-        currentPage: router?.query?.page ? Number(router.query.page) : DEFAULT_PAGE,
+        currentPage: initialPage,
+        firstPage: initialPage,
         queryParams: router.query || {},
     });
 
     const perPageInQuery = queryParams?.perPage
         ? Number(queryParams.perPage)
         : DEFAULT_ROWS_PER_PAGE;
+    const feedCardPage = getFeedCardPage(feedCard?.position, postCountOnPage, perPageInQuery);
+    const totalCards = postCountOnPage + Number(Boolean(feedCardPage));
+    const feedCardOnPage =
+        feedCard && feedCardPage >= firstPage && feedCardPage <= currentPage
+            ? {...feedCard, position: feedCard.position - (firstPage - 1) * perPageInQuery}
+            : undefined;
 
     const pageChange = (value: number) => {
         dispatch({type: ActionTypes.PageChange, payload: value});
@@ -111,18 +129,34 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     filters,
                 );
                 const data = await getPosts(queryParamsForRequest);
+                const {page: requestedPage, perPage} = queryParamsForRequest;
+                const cardPage = getFeedCardPage(feedCard?.position, data.count, perPage);
 
-                return data;
+                if (!cardPage || requestedPage < cardPage) {
+                    return data;
+                }
+
+                const pagePosts = data.posts.slice(0, perPage - 1);
+                if (requestedPage > cardPage) {
+                    const previousData = await getPosts({
+                        ...queryParamsForRequest,
+                        page: requestedPage - 1,
+                    });
+                    pagePosts.unshift(...previousData.posts.slice(perPage - 1, perPage));
+                }
+
+                return {...data, posts: pagePosts};
             } else {
                 throw new Error('cant get request');
             }
         },
-        [getPosts, queryParams, filters],
+        [getPosts, queryParams, filters, feedCard],
     );
 
     const handleLoad = React.useCallback(
         async ({page, query}: FetchArgs) => {
             const pageNumber = Number(page || queryParams.page || DEFAULT_PAGE);
+            const currentRequestId = ++requestId.current;
 
             handleChangeQueryParams(query);
 
@@ -131,6 +165,10 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                 setIsFetching(true);
 
                 const fetchedData = await fetchData({page: pageNumber, query});
+
+                if (currentRequestId !== requestId.current) {
+                    return;
+                }
 
                 if (fetchedData) {
                     dispatch({
@@ -144,6 +182,9 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     });
                 }
             } catch (err) {
+                if (currentRequestId !== requestId.current) {
+                    return;
+                }
                 setErrorLoad(true);
             }
 
@@ -163,9 +204,14 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
     };
 
     const handleShowMore = async () => {
+        if (isFetching) {
+            return;
+        }
+
         handleAnalytics(additionalAnalyticsEvent);
 
         const nextPage = currentPage + 1;
+        const currentRequestId = ++requestId.current;
 
         try {
             setIsFetching(true);
@@ -175,6 +221,10 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     page: nextPage,
                 },
             });
+
+            if (currentRequestId !== requestId.current) {
+                return;
+            }
 
             handleChangeQueryParams({
                 page: nextPage,
@@ -192,6 +242,9 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                 });
             }
         } catch (err) {
+            if (currentRequestId !== requestId.current) {
+                return;
+            }
             dispatch({type: ActionTypes.SetErrorShowMore, payload: true});
         }
 
@@ -203,12 +256,19 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
     }, [currentPage, handleLoad, queryParams]);
 
     React.useEffect(() => {
+        if (initialLoad.current) {
+            initialLoad.current = false;
+            handleLoad({page: initialPage, query: queryParams});
+        }
+    }, [handleLoad, initialPage, queryParams]);
+
+    React.useEffect(() => {
         const loadedPostsCount = currentPage * perPageInQuery;
         dispatch({
             type: ActionTypes.SetIsShowMoreVisible,
-            payload: loadedPostsCount < postCountOnPage,
+            payload: loadedPostsCount < totalCards,
         });
-    }, [currentPage, lastLoadedCount, perPageInQuery, postCountOnPage]);
+    }, [currentPage, lastLoadedCount, perPageInQuery, totalCards]);
 
     return (
         <div>
@@ -233,13 +293,13 @@ export const Feed = ({image, title, resetTitleMargin}: FeedProps) => {
                     currentPage={currentPage}
                     isShowMoreVisible={isShowMoreVisible}
                     errorShowMore={errorShowMore}
-                    postCountOnPage={postCountOnPage}
+                    postCountOnPage={totalCards}
                     perPageInQuery={perPageInQuery}
                     handleShowMore={handleShowMore}
                     handlePageChange={handlePageChange}
                     postsOnPage={postsOnPage}
                     pinnedPostOnPage={pinnedPostOnPage}
-                    feedCard={feedCard}
+                    feedCard={feedCardOnPage}
                     isFetching={isFetching}
                     queryParams={queryParams}
                     pageCountForShowSupportButtons={pageCountForShowSupportButtons}
