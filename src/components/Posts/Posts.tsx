@@ -87,7 +87,7 @@ export const Posts = ({
                     />
                 </div>
             )}
-            {postsOnPage?.length ? (
+            {postsOnPage?.length || feedCard ? (
                 <CardLayoutBlock
                     title={''}
                     colSizes={{
@@ -96,7 +96,7 @@ export const Posts = ({
                         md: 6,
                     }}
                 >
-                    {renderCards(postsOnPage, pinnedPostOnPage, feedCard)}
+                    {renderCards(postsOnPage || [], pinnedPostOnPage, feedCard)}
                 </CardLayoutBlock>
             ) : (
                 <PostsEmpty />
@@ -104,7 +104,7 @@ export const Posts = ({
         </div>
 
         <div className={b('pagination')}>
-            {Boolean(isShowMoreVisible && postsOnPage?.length) && (
+            {Boolean(isShowMoreVisible && (postsOnPage?.length || feedCard)) && (
                 <Button
                     view="outlined"
                     size="xl"

@@ -13,6 +13,7 @@ export enum ActionTypes {
 
 export type State = {
     currentPage: number;
+    firstPage: number;
     errorLoad: boolean;
     errorShowMore: boolean;
     isFetching: boolean;
@@ -83,6 +84,8 @@ export const reducer = (state: State, {type, payload}: Action): State => {
                 pinnedPostOnPage: payload.pinnedPost,
                 postsOnPage: payload.posts,
                 currentPage: payload.page,
+                firstPage: payload.page,
+                errorShowMore: false,
             };
         case ActionTypes.SetShowMore:
             return {
